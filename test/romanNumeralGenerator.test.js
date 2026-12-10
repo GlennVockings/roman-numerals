@@ -18,7 +18,7 @@ for (const [input, expected] of cases) {
 }
 
 test("rejects numbers above 3999", () => {
-  assert.throws(() => romanNumeralGenerator(5352), RangeError);
+  assert.throws(() => romanNumeralGenerator(4000), RangeError);
 });
 
 test("rejects numbers below 0", () => {
@@ -30,7 +30,7 @@ test("rejects 0", () => {
 });
 
 test("rejects fractions", () => {
-  assert.throws(() => romanNumeralGenerator(1 / 2), RangeError);
+  assert.throws(() => romanNumeralGenerator(1.5), RangeError);
 });
 
 test("rejects non numbers", () => {
