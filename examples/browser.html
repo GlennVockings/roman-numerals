@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roman numeral browser tests</title>
+</head>
+
+<body>
+  <h1>Roman numeral browser tests</h1>
+  <ul id="results"></ul>
+
+  <script type="module">
+    import romanNumeralGenerator from "../src/romanNumeralGenerator.js";
+
+    const cases = [
+      [1, "I"],
+      [4, "IV"],
+      [333, "CCCXXXIII"],
+      [999, "CMXCIX"],
+      [1492, "MCDXCII"],
+      [3999, "MMMCMXCIX"],
+    ];
+
+    const results = document.querySelector("#results");
+
+    for (const [input, expected] of cases) {
+      const item = document.createElement("li");
+
+      try {
+        const actual = romanNumeralGenerator(input);
+        item.textContent = actual === expected
+          ? `PASS: ${input} → ${actual}`
+          : `FAIL: ${input} — expected ${expected}, received ${actual}`;
+      } catch (error) {
+        item.textContent = `FAIL: ${input} — ${error.message}`;
+      }
+
+      results.append(item);
+    }
+  </script>
+</body>
+
+</html>

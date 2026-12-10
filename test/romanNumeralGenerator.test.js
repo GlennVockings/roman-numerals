@@ -25,10 +25,18 @@ test("rejects numbers below 0", () => {
   assert.throws(() => romanNumeralGenerator(-20), RangeError);
 });
 
+test("rejects 0", () => {
+  assert.throws(() => romanNumeralGenerator(0), RangeError);
+});
+
 test("rejects fractions", () => {
   assert.throws(() => romanNumeralGenerator(1 / 2), RangeError);
 });
 
 test("rejects non numbers", () => {
   assert.throws(() => romanNumeralGenerator("1"), RangeError);
+});
+
+test("rejects undefined", () => {
+  assert.throws(() => romanNumeralGenerator(undefined), RangeError);
 });
