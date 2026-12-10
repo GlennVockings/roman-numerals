@@ -18,20 +18,19 @@ function romanNumeralGenerator(int) {
   if (int >= 4000 || int <= 0)
     throw new RangeError("Number must be between 1 and 3999");
 
-  return numeralToString(int);
-}
+  let romanNumeral = "";
+  let remaining = int;
 
-function numeralToString(int, str = "") {
   for (let i = 0; i < dictionary.length; i++) {
-    if (int >= dictionary[i][0]) {
-      int -= dictionary[i][0];
-      str += dictionary[i][1];
-
-      if (int > 0) return numeralToString(int, str);
+    if (remaining >= dictionary[i][0]) {
+      const copy = Math.floor(remaining / dictionary[i][0]);
+      romanNumeral += dictionary[i][1].repeat(copy);
+      remaining -= copy * dictionary[i][0];
     }
+    if (remaining <= 0) break;
   }
 
-  return str;
+  return romanNumeral;
 }
 
 export default romanNumeralGenerator;
