@@ -15,18 +15,10 @@ const dictionary = [
 ];
 
 function romanNumeralGenerator(int) {
-  if (int >= 4000)
-    throw new RangeError({ message: "Number must be below 4000" });
+  if (int >= 4000 || int <= 0)
+    throw new RangeError("Number must be between 1 and 3999");
 
-  let romanNumerals = "";
-
-  const res = modulo(int);
-
-  for (let i = 0; i < res.length; i++) {
-    romanNumerals += numeralToString(res[i]);
-  }
-
-  return romanNumerals;
+  return numeralToString(int);
 }
 
 function numeralToString(int, str = "") {
@@ -40,15 +32,6 @@ function numeralToString(int, str = "") {
   }
 
   return str;
-}
-
-function modulo(int, res = [], factor = 1) {
-  if (int) {
-    const val = (int % 10) * factor;
-    res.unshift(val);
-    return modulo(Math.floor(int / 10), res, factor * 10);
-  }
-  return res;
 }
 
 export default romanNumeralGenerator;
