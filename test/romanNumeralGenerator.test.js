@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert";
-import { romanNumeralGenerator } from "../src/romanNumeralGenerator.js";
+import romanNumeralGenerator from "../src/romanNumeralGenerator.js";
 
 const cases = [
   [1, "I"],
