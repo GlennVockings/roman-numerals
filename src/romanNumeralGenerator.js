@@ -15,8 +15,8 @@ const dictionary = [
 ];
 
 function romanNumeralGenerator(int) {
-  if (int >= 4000 || int <= 0)
-    throw new RangeError("Number must be between 1 and 3999");
+  if (!Number.isInteger(int) || int >= 4000 || int <= 0)
+    throw new RangeError("Must be a whole number between 1 and 3999");
 
   let romanNumeral = "";
   let remaining = int;

@@ -1,5 +1,5 @@
 import { test } from "node:test";
-import assert from "node:assert";
+import assert from "node:assert/strict";
 import romanNumeralGenerator from "../src/romanNumeralGenerator.js";
 
 const cases = [
@@ -23,4 +23,12 @@ test("rejects numbers above 3999", () => {
 
 test("rejects numbers below 0", () => {
   assert.throws(() => romanNumeralGenerator(-20), RangeError);
+});
+
+test("rejects fractions", () => {
+  assert.throws(() => romanNumeralGenerator(1 / 2), RangeError);
+});
+
+test("rejects non numbers", () => {
+  assert.throws(() => romanNumeralGenerator("1"), RangeError);
 });
